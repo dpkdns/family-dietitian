@@ -1,0 +1,27 @@
+{
+  "last_updated": "YYYY-MM-DD",
+  "schema_notes": "Family recipe repository (SSOT). Never fabricate timings or likability ratings; keep unconfirmed fields as null or 'pending confirmation'. complexity: 'simple' | 'medium' | 'high' | 'pending confirmation'. Meals are selected dynamically by nutritional needs, inventory, prep time/complexity, cleanup, member likability, tiffin suitability, and allergy safety.",
+  "recipes": [
+    {
+      "id": "sample-moong-dal-khichdi",
+      "name": "1:1 Yellow Moong Dal Khichdi (Example)",
+      "cuisine": "Indian",
+      "meal_slots": ["Dinner", "Lunch"],
+      "prep_time_min": 10,
+      "cook_time_min": 20,
+      "total_time_min": 30,
+      "complexity": "simple",
+      "utensils_cleanup": "easy",
+      "prep_experience_notes": "Example entry — replace or add your own dishes via Recipe: check-ins.",
+      "liked_by": {
+        "Member 1 (Adult)": "pending confirmation",
+        "Member 2 (Adult)": "pending confirmation"
+      },
+      "tiffin_friendly": true,
+      "cold_allergy_safe": true,
+      "nutrition_tags": ["easy-digestion", "one-pot"],
+      "source_url": "",
+      "last_cooked": null
+    }
+  ]
+}

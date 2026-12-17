@@ -1,0 +1,25 @@
+{
+  "last_updated": "YYYY-MM-DD",
+  "location": "Your City",
+  "currency": "₹",
+  "monthly_inventory_budget": 15000,
+  "weekly_fruit_budget_note": "Track seasonal weekly fruit stock and restock priorities here.",
+  "items": [
+    {
+      "name": "Assorted Dals / Lentils",
+      "category": "Protein / Pantry",
+      "quantity": "In stock",
+      "status": "in_stock",
+      "last_updated": "YYYY-MM-DD",
+      "notes": "Staple economical protein."
+    },
+    {
+      "name": "Seasonal Fruit (e.g., Banana / Guava / Apple)",
+      "category": "Fruit",
+      "quantity": "To buy",
+      "status": "to_buy",
+      "last_updated": "YYYY-MM-DD",
+      "notes": "Update via Stock: check-in."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Personal household data & generated outputs (kept private, never committed)
+data/family_profile.md
+data/inventory.json
+data/recipes.json
+plans/*.md
+logs/*.md
+logs/*.csv
+exports/*.pdf
+exports/*.xlsx
+
+# OS & Python artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
