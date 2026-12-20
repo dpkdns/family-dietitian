@@ -9,7 +9,9 @@ description: >-
 # Family Recipe Instructions & Repository Workflow (`family-diet:recipe-repo-workflow`)
 
 Follow this procedure whenever a household member asks for a dish recipe, logs a
-home-cooked meal, or sends a `Recipe:` check-in.
+home-cooked meal, or sends a `Recipe:` check-in. Resolve all `data/`, `plans/`,
+and `logs/` paths under the configured `<data_dir>` per `AGENTS.md` (default
+`~/.family-diet`).
 
 ## 1. Cooking Instructions Format (Grounded in Household SSOT)
 1. **Read SSOT first:** Check `plans/YYYY-MM-DD.md`, `data/inventory.json`,

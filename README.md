@@ -14,11 +14,11 @@ An open-source, file-based AI dietitian and household meal co-design workspace w
    ```
    *(PDF export also uses headless Google Chrome / Chromium — auto-detected on macOS, Linux, and Windows, or set via `CHROME_BIN`.)*
 
-2. **Initialize your private household files:**
+2. **Initialize your private household files (asks where to keep data, default `~/.family-diet`):**
    ```bash
    python3 scripts/init_family.py
    ```
-   This copies starter files from `templates/` into `data/` and `logs/food_log.csv` (which are gitignored so your personal health and food logs stay private on your machine).
+   This prompts for your preferred data folder (pressing Enter uses `~/.family-diet`, or pass `--data-dir <path>`), saves it to `~/.family-diet/config.json`, creates `data/`, `plans/`, `logs/`, and `exports/` inside it, and copies starter files from `templates/` without overwriting existing data. *(You can also override it temporarily with `FAMILY_DIET_DATA_DIR` or `--data-dir`.)*
 
 3. **Configure your household interactively:**
    Open the repo in your AI coding assistant and start with:
@@ -61,10 +61,11 @@ Because the Agent Skills spec and Windows filesystems forbid `:` inside folder n
 - `data/` *(gitignored personal SSOT)* — Your `family_profile.md`, `inventory.json`, and `recipes.json`.
 - `plans/` *(gitignored)* — Daily meal plans (`YYYY-MM-DD.md`) with top-of-page **Materials Needed (Quantities)**, English schedule, and optional second-language kitchen sheet.
 - `logs/` *(gitignored)* — Daily intake logs (`YYYY-MM-DD.md`) and 12-column structured `food_log.csv`.
-- `scripts/init_family.py` — Idempotent setup script copying `templates/` into `data/` and `logs/`.
-- `scripts/update_excel.py` — Generates `exports/Family_Meal_Plan_and_Food_Log.xlsx` dynamically from `data/family_profile.md`, `data/inventory.json`, `plans/`, and `logs/food_log.csv`.
-- `scripts/generate_bilingual_pdf.py` — Renders print-ready A4 PDFs (`exports/Meal_Plan_YYYY-MM-DD_EN_HI.pdf`) with Materials Needed on top via headless Chrome/Chromium.
-- `exports/` *(gitignored)* — Generated `.xlsx` and `.pdf` kitchen sheets.
+- `scripts/config.py` — Shared data-directory resolver (`--data-dir` → `FAMILY_DIET_DATA_DIR` → `~/.family-diet/config.json` → existing `<repo>/data/` fallback → `~/.family-diet`).
+- `scripts/init_family.py` — Interactive & idempotent setup script that asks where to store data (default `~/.family-diet`), saves `~/.family-diet/config.json`, and copies `templates/` into `<data_dir>`.
+- `scripts/update_excel.py` — Generates `<data_dir>/exports/Family_Meal_Plan_and_Food_Log.xlsx` dynamically from `family_profile.md`, `inventory.json`, `plans/`, and `logs/food_log.csv`.
+- `scripts/generate_bilingual_pdf.py` — Renders print-ready / mobile PDFs (`<data_dir>/exports/Meal_Plan_YYYY-MM-DD_EN_HI.pdf`) with Materials Needed on top via headless Chrome/Chromium.
+- `exports/` *(inside `<data_dir>`; gitignored if in repo)* — Generated `.xlsx` and `.pdf` kitchen sheets.
 
 ---
 

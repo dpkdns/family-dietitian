@@ -14,8 +14,10 @@ description: >-
 Follow this workflow whenever a user asks to plan tomorrow's meals, co-design the
 next day's menu, or revise an upcoming `plans/YYYY-MM-DD.md` draft.
 
-Keep everything data-driven: read all member names, targets, allergies, dietary
-rules, eating windows, location, budget, units, and optional second language from
+Keep everything data-driven: resolve `<data_dir>` per `AGENTS.md` (default
+`~/.family-diet`, saved in `~/.family-diet/config.json`, or existing `<repo>/`
+fallback) and read all member names, targets, allergies, dietary rules, eating
+windows, location, budget, units, and optional second language from
 `data/family_profile.md`, `data/inventory.json`, and `data/recipes.json`.
 
 ---

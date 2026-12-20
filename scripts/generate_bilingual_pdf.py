@@ -12,7 +12,9 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from config import resolve_data_dir
+
+ROOT = resolve_data_dir()
 PLANS_DIR = ROOT / "plans"
 EXPORTS_DIR = ROOT / "exports"
 
@@ -956,6 +958,7 @@ def html_to_pdf_chrome(html_content: str, output_pdf: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate mobile-friendly or A4 bilingual meal plan PDF.")
     parser.add_argument("--date", help="Plan date YYYY-MM-DD (defaults to latest plans/*.md)")
+    parser.add_argument("--data-dir", help="Optional override for household data directory.")
     parser.add_argument("--output", help="Optional output PDF path")
     parser.add_argument(
         "--layout",
@@ -965,19 +968,23 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    data_root = resolve_data_dir(args.data_dir)
+    plans_dir = data_root / "plans"
+    exports_dir = data_root / "exports"
+
     if args.date:
-        plan_path = PLANS_DIR / f"{args.date}.md"
+        plan_path = plans_dir / f"{args.date}.md"
     else:
-        candidates = sorted(PLANS_DIR.glob("20*.md"))
+        candidates = sorted(plans_dir.glob("20*.md"))
         if not candidates:
-            raise FileNotFoundError("No plans/YYYY-MM-DD.md files found.")
+            raise FileNotFoundError(f"No plans/YYYY-MM-DD.md files found in {plans_dir}.")
         plan_path = candidates[-1]
 
     if not plan_path.exists():
         raise FileNotFoundError(f"Plan file not found: {plan_path}")
 
-    EXPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    out_pdf = Path(args.output) if args.output else EXPORTS_DIR / f"Meal_Plan_{plan_path.stem}_EN_HI.pdf"
+    exports_dir.mkdir(parents=True, exist_ok=True)
+    out_pdf = Path(args.output) if args.output else exports_dir / f"Meal_Plan_{plan_path.stem}_EN_HI.pdf"
 
     plan = parse_plan(plan_path)
     html_content = render_mobile_html(plan) if args.layout == "mobile" else render_a4_html(plan)

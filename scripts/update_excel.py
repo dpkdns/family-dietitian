@@ -3,12 +3,15 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import re
 from datetime import date
 from pathlib import Path
 from typing import Any
+
+from config import resolve_data_dir
 
 import openpyxl
 from openpyxl.chart import BarChart, Reference
@@ -17,12 +20,23 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = resolve_data_dir()
 PROFILE_PATH = ROOT / "data" / "family_profile.md"
 INVENTORY_PATH = ROOT / "data" / "inventory.json"
 FOOD_LOG_PATH = ROOT / "logs" / "food_log.csv"
 PLANS_DIR = ROOT / "plans"
 EXPORT_PATH = ROOT / "exports" / "Family_Meal_Plan_and_Food_Log.xlsx"
+
+
+def configure_data_root(data_dir: Path) -> None:
+    """Point module paths at the resolved household data directory."""
+    global ROOT, PROFILE_PATH, INVENTORY_PATH, FOOD_LOG_PATH, PLANS_DIR, EXPORT_PATH
+    ROOT = data_dir
+    PROFILE_PATH = ROOT / "data" / "family_profile.md"
+    INVENTORY_PATH = ROOT / "data" / "inventory.json"
+    FOOD_LOG_PATH = ROOT / "logs" / "food_log.csv"
+    PLANS_DIR = ROOT / "plans"
+    EXPORT_PATH = ROOT / "exports" / "Family_Meal_Plan_and_Food_Log.xlsx"
 
 FONT_NAME = "Calibri"
 HEADER_FILL = PatternFill("solid", fgColor="1F4E5F")
@@ -742,6 +756,11 @@ def build_profile_and_stock_sheet(
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate/update Family_Meal_Plan_and_Food_Log.xlsx.")
+    parser.add_argument("--data-dir", help="Optional override for household data directory.")
+    args = parser.parse_args()
+
+    configure_data_root(resolve_data_dir(args.data_dir))
     EXPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     manual_notes = load_existing_manual_notes()
     plan = load_latest_plan()
