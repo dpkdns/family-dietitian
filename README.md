@@ -28,10 +28,35 @@ An open-source, file-based AI dietitian and household meal co-design workspace w
 
 ---
 
+## Works With Any AI Tool
+
+`AGENTS.md` and `.agents/skills/recipe-repo-workflow/SKILL.md` are the **single source of truth**. Thin cross-platform pointer files (no fragile symlinks, so Windows checkouts work too) route other assistants straight to them:
+
+| Tool | Entry Point Read Automatically |
+| --- | --- |
+| **OpenAI Codex, Cursor, Windsurf, Cline, Antigravity, OpenCode, Zed, Amp** | `AGENTS.md` + `.agents/skills/recipe-repo-workflow/SKILL.md` |
+| **Claude Code** | `CLAUDE.md` (`@AGENTS.md`) + `.claude/skills/recipe-repo-workflow/SKILL.md` |
+| **Gemini CLI** | `GEMINI.md` (`@AGENTS.md`) + `.agents/skills/recipe-repo-workflow/SKILL.md` |
+| **GitHub Copilot** | `.github/copilot-instructions.md` (+ `AGENTS.md` / `.agents/skills/`) |
+| **Web / chat-only tools (ChatGPT, Claude.ai, Gemini, etc.)** | Attach or paste `AGENTS.md` plus your files from `data/`, `plans/`, and `logs/` |
+
+### Skill Naming (`family-diet:<skill>`)
+
+Skills are namespaced under the **`family-diet`** plugin (via [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) and [`plugin.json`](plugin.json)), so when loaded as a plugin they are invoked as `family-diet:<skill-name>`:
+- **`family-diet:plan-next-day`** — Quick evening check-in → 1 audited next-day draft → `plans/YYYY-MM-DD.md` + seeded `logs/YYYY-MM-DD.md` (export only on confirmation).
+- **`family-diet:recipe-repo-workflow`** — Parallel-prep cooking instructions, `Recipe:` feedback logging, and weekday complexity filtering.
+
+Because the Agent Skills spec and Windows filesystems forbid `:` inside folder names and `SKILL.md` `name:` fields, directories and frontmatter stay lowercase kebab-case under `.agents/skills/<skill-name>/SKILL.md` (with matching pointers in `.claude/skills/`).
+
+---
+
 ## Folder Map
 
-- `AGENTS.md` — Generic dietitian rules: 3-step co-design workflow, anti-hallucination protocol, dynamic `data/` grounding, and daily chat commands.
-- `.agents/skills/recipe-repo-workflow/SKILL.md` — On-demand skill for parallel-prep cooking instructions, `Recipe:` feedback logging, and weekday complexity filtering.
+- `AGENTS.md` — Canonical dietitian rules: 3-step co-design workflow, anti-hallucination protocol, dynamic `data/` grounding, and daily chat commands.
+- `plugin.json` & `.claude-plugin/plugin.json` — Plugin manifests declaring the `family-diet` namespace for OpenAI Codex / Agent Plugins and Claude Code.
+- `.agents/skills/plan-next-day/SKILL.md` — Canonical Agent Skill (`family-diet:plan-next-day`) for interactive next-day meal planning.
+- `.agents/skills/recipe-repo-workflow/SKILL.md` — Canonical Agent Skill (`family-diet:recipe-repo-workflow`) for parallel-prep cooking instructions, `Recipe:` feedback logging, and weekday complexity filtering.
+- `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.claude/skills/*/SKILL.md` — Thin cross-tool compatibility pointers referencing `AGENTS.md` and canonical skills (no duplicated rules, no OS-specific symlinks).
 - `templates/` — Sanitized starter templates (`family_profile.template.md`, `inventory.template.json`, `recipes.template.json`, `food_log.template.csv`).
 - `data/` *(gitignored personal SSOT)* — Your `family_profile.md`, `inventory.json`, and `recipes.json`.
 - `plans/` *(gitignored)* — Daily meal plans (`YYYY-MM-DD.md`) with top-of-page **Materials Needed (Quantities)**, English schedule, and optional second-language kitchen sheet.

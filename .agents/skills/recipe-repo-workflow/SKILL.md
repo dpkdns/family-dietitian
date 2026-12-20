@@ -6,7 +6,7 @@ description: >-
   for weekday simplicity and family likability.
 ---
 
-# Family Recipe Instructions & Repository Workflow
+# Family Recipe Instructions & Repository Workflow (`family-diet:recipe-repo-workflow`)
 
 Follow this procedure whenever a household member asks for a dish recipe, logs a
 home-cooked meal, or sends a `Recipe:` check-in.

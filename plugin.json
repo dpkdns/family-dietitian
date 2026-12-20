@@ -1,0 +1,6 @@
+{
+  "name": "family-diet",
+  "version": "1.0.0",
+  "description": "Local, file-based family dietitian and co-designed meal system.",
+  "skills": "./.agents/skills/"
+}

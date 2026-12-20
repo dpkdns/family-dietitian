@@ -11,6 +11,8 @@ Before calculating totals, approving swaps, or suggesting any meal:
 2. Read `data/inventory.json` (current stock, `low` / `to_buy` items, fruit rotation, location, and monthly budget).
 3. Read `data/recipes.json` (past dishes, prep time, complexity, cleanup, and likability by member).
 4. Read today's `logs/YYYY-MM-DD.md` (and `plans/YYYY-MM-DD.md` if present).
+5. When providing cooking instructions, collecting post-meal dish feedback, or updating/filtering `data/recipes.json`, read and follow `family-diet:recipe-repo-workflow` (`.agents/skills/recipe-repo-workflow/SKILL.md`).
+6. When planning or co-designing tomorrow's meals (or revising an upcoming `plans/YYYY-MM-DD.md`), read and follow `family-diet:plan-next-day` (`.agents/skills/plan-next-day/SKILL.md`).
 
 ---
 
@@ -82,3 +84,4 @@ Respond consistently when the user starts a message with:
 
 ## 8. Open-Source / GitHub Portability Principle
 - Keep scripts, schemas, and skills **data-driven** (reading members, constraints, locations, and budgets from `data/family_profile.md`, `data/inventory.json`, and `data/recipes.json` rather than hardcoding personal names, allergies, or OS-specific paths in code), and keep personal logs/plans/exports gitignored and cleanly separated from reusable `templates/`.
+- **Skill Naming (`family-diet:<skill>`):** All skills belong to the `family-diet` plugin namespace (declared in `.claude-plugin/plugin.json` and `plugin.json`) and are addressed as `family-diet:<skill-name>` (e.g., `family-diet:recipe-repo-workflow`). Keep each skill directory and `SKILL.md` frontmatter `name:` in lowercase kebab-case (`a-z`, `0-9`, `-` only — no `:`) under `.agents/skills/<skill-name>/SKILL.md`, with a matching pointer in `.claude/skills/<skill-name>/SKILL.md` and entry in `.claude-plugin/plugin.json`, to stay compliant with the Agent Skills specification and Windows filesystems.
